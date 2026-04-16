@@ -3,15 +3,16 @@
     A vuew component {{ test }}
     <button @click="generateData" class="button">Generate data</button>
     <div>
-      {{ data }}
-
-      {{ generateText }}
+      {{ banner.data }}
+      {{ banner.generateText }}
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from "vue";
+import { useBanner } from "./../composables/useBanner";
+
 const props = defineProps({
   test: {
     type: String,
@@ -19,15 +20,9 @@ const props = defineProps({
   },
 });
 
-const data = ref(null);
-const generateText = computed(() => {
-  return props.test + " whoaaa";
-});
+const banner = useBanner();
 
 const generateData = () => {
-  console.log("hello");
-  data.value = {
-    blah: "blah",
-  };
+  banner.generateData();
 };
 </script>
